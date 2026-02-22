@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Vida Fashion</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body{
+      margin:0;
+      font-family: 'Segoe UI', sans-serif;
+      background:#f5f5f5;
+    }
+
+    header{
+      background:#111;
+      color:white;
+      padding:15px 20px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    header h1{
+      font-size:18px;
+      letter-spacing:2px;
+    }
+
+    .banner{
+      background:url('https://images.unsplash.com/photo-1441986300917-64674bd600d8') center/cover;
+      height:200px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-size:24px;
+      font-weight:bold;
+    }
+
+    .container{
+      padding:20px;
+    }
+
+    .products{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+      gap:15px;
+    }
+
+    .card{
+      background:white;
+      border-radius:15px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.1);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .badge{
+      position:absolute;
+      background:red;
+      color:white;
+      padding:5px 10px;
+      font-size:12px;
+      border-radius:0 0 10px 0;
+    }
+
+    .card img{
+      width:100%;
+      height:180px;
+      object-fit:cover;
+    }
+
+    .card-content{
+      padding:15px;
+      text-align:center;
+    }
+
+    select,input{
+      width:100%;
+      padding:8px;
+      margin-top:8px;
+      border-radius:8px;
+      border:1px solid #ccc;
+    }
+
+    button{
+      width:100%;
+      padding:10px;
+      background:#111;
+      color:white;
+      border:none;
+      border-radius:8px;
+      margin-top:10px;
+      cursor:pointer;
+    }
+
+    .cart{
+      margin-top:30px;
+      background:white;
+      padding:20px;
+      border-radius:15px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .cart-item{
+      display:flex;
+      justify-content:space-between;
+      border-bottom:1px solid #ddd;
+      padding:8px 0;
+      font-size:14px;
+    }
+
+    .remove{
+      color:red;
+      cursor:pointer;
+      font-size:12px;
+    }
+
+    footer{
+      background:#111;
+      color:white;
+      text-align:center;
+      padding:15px;
+      margin-top:40px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>VIDA FASHION</h1>
+  <div>🛒</div>
+</header>
+
+<div class="banner">
+  🇯 🇺 🇸  🇹      🇹 🇪 🇸 🇹 
+</div>
+
+<div class="container">
+
+<h2>Katalog Produk</h2>
+
+<div class="products">
+
+<!-- Produk 1 -->
+<div class="card">
+<div class="badge">BEST</div>
+<img src="https://images.unsplash.com/photo-1642886513448-6e6997b8de4a?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+<div class="card-content">
+<h3>Jas one limited edition</h3>
+<p>Rp 120000</p>
+<p>Stok: <span id="stok1">3</span></p>
+<select id="size1"><option>S</option><option>M</option><option>L</option></select>
+<input type="number" id="qty1" value="1" min="1">
+<button onclick="addToCart(1,'T-Shirt Oversize',120000,'size1','qty1')">Tambah</button>
+</div>
+</div>
+
+<!-- Produk 2 -->
+<div class="card">
+<div class="badge">New</div>
+<img src="https://images.unsplash.com/photo-1635205383450-e0fee6fe73c4?w=120&dpr=2&h=200&auto=format&fit=crop&q=60&ixid=M3wxMjA3fDB8MXxhbGx8fHx8fHx8fHwxNzcxNzIyODc3fA&ixlib=rb-4.1.0">
+<div class="card-content">
+<h3>Jas Two Limited edition</h3>
+<p>Rp 250000</p>
+<p>Stok: <span id="stok2">3</span></p>
+<select id="size2"><option>S</option><option>M</option><option>L</option></select>
+<input type="number" id="qty2" value="1" min="1">
+<button onclick="addToCart(2,'Hoodie Street',250000,'size2','qty2')">Tambah</button>
+</div>
+</div>
+
+<!-- Produk 3 -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1679101893310-9b9adb4b733b?q=80&w=2400&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+<div class="card-content">
+<h3>JAS 3 Restock</h3>
+<p>Rp 200000</p>
+<p>Stok: <span id="stok3">6</span></p>
+<select id="size3"><option>S</option><option>M</option><option>L</option></select>
+<input type="number" id="qty3" value="1" min="1">
+<button onclick="addToCart(3,'Celana Cargo',200000,'size3','qty3')">Tambah</button>
+</div>
+</div>
+
+<!-- Produk 4 -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1622497170185-5d668f816a56?q=80&w=1921&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+<div class="card-content">
+<h3>JAS 4 Restock</h3>
+<p>Rp 300000</p>
+<p>Stok: <span id="stok4">3</span></p>
+<select id="size4"><option>S</option><option>M</option><option>L</option></select>
+<input type="number" id="qty4" value="1" min="1">
+<button onclick="addToCart(4,'Jaket Denim',300000,'size4','qty4')">Tambah</button>
+</div>
+</div>
+
+</div>
+
+<div class="cart">
+<h2>Keranjang</h2>
+<div id="cartItems"></div>
+<p>Subtotal: Rp <span id="subtotal">0</span></p>
+<p>Ongkir: Rp 15000</p>
+<h3>Total: Rp <span id="total">0</span></h3>
+<input type="text" id="nama" placeholder="Nama Lengkap">
+<input type="text" id="alamat" placeholder="Alamat Lengkap">
+<button onclick="checkout()">Checkout WhatsApp</button>
+</div>
+
+</div>
+
+<footer>
+© 2026 Vida Fashion
+</footer>
+
+<script>
+let cart=[];
+let subtotal=0;
+const ongkir=15000;
+let stok=[0,5,4,6,3];
+
+function addToCart(id,nama,harga,sizeId,qtyId){
+let qty=parseInt(document.getElementById(qtyId).value);
+if(qty>stok[id]){
+alert("Stok tidak cukup!");
+return;
+}
+stok[id]-=qty;
+document.getElementById("stok"+id).innerText=stok[id];
+
+let size=document.getElementById(sizeId).value;
+let totalHarga=harga*qty;
+cart.push({nama,size,qty,totalHarga});
+subtotal+=totalHarga;
+updateCart();
+}
+
+function updateCart(){
+let cartDiv=document.getElementById("cartItems");
+cartDiv.innerHTML="";
+cart.forEach((item,index)=>{
+cartDiv.innerHTML+=`
+<div class="cart-item">
+<div>${item.nama} - ${item.size} x${item.qty}
+<div class="remove" onclick="removeItem(${index})">Hapus</div>
+</div>
+<div>Rp ${item.totalHarga}</div>
+</div>`;
+});
+document.getElementById("subtotal").innerText=subtotal;
+document.getElementById("total").innerText=subtotal+ongkir;
+}
+
+function removeItem(index){
+subtotal-=cart[index].totalHarga;
+cart.splice(index,1);
+updateCart();
+}
+
+function checkout(){
+let nama=document.getElementById("nama").value;
+let alamat=document.getElementById("alamat").value;
+if(nama===""||alamat===""){
+alert("Isi data dulu!");
+return;
+}
+let pesan="Halo, saya mau pesan:%0A%0A";
+cart.forEach(item=>{
+pesan+=`${item.nama} - ${item.size} x${item.qty} (Rp ${item.totalHarga})%0A`;
+});
+pesan+=`%0ATotal: Rp ${subtotal+ongkir}`;
+pesan+=`%0A%0ANama: ${nama}%0AAlamat: ${alamat}`;
+let nomor="6283894329504";
+window.open("https://wa.me/"+nomor+"?text="+pesan);
+}
+</script>
+
+</body>
+</html>
